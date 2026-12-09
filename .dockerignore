@@ -1,0 +1,17 @@
+**
+!Dockerfile
+!server/
+!server/*.mjs
+!student/
+!student/index.html
+!student/session.js
+!admin/
+!admin/*.html
+!admin/*.js
+!admin/styles.css
+admin/config.js
+!index.html
+!styles.css
+!js/
+!js/app.js
+!js/demo.js

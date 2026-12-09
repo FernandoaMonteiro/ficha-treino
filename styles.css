@@ -1,0 +1,87 @@
+/* As paletas podem ser substituídas por configurações validadas do treinador. */
+:root {
+  color-scheme: dark;
+  --bg: #101318;
+  --card: #20252c;
+  --accent: #b6ee65;
+  --text: #ffffff;
+  --muted: #b8bec7;
+  --on-accent: #101318;
+  --outline: #7f8998;
+  --scrim: rgb(0 0 0 / 72%);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f1f4ee;
+    --card: #ffffff;
+    --accent: #32590d;
+    --text: #172015;
+    --muted: #485546;
+    --on-accent: #ffffff;
+    --outline: #657363;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f4ee;
+  --card: #ffffff;
+  --accent: #32590d;
+  --text: #172015;
+  --muted: #485546;
+  --on-accent: #ffffff;
+  --outline: #657363;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.4 system-ui, sans-serif; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+button, select { font: inherit; color: inherit; }
+button, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.sheet { max-inline-size: 34rem; padding: 1rem clamp(.5rem, 3vw, 1rem) 2rem; margin-inline: auto; }
+.top, .brand, .workout-line, .dialog-heading { display: flex; align-items: center; }
+.top, .workout-line, .dialog-heading { justify-content: space-between; gap: .5rem; }
+.top, .workout-line { flex-wrap: wrap; }
+.brand { gap: .55rem; }
+.brand h1 { font-size: 1.125rem; letter-spacing: .06em; }
+.brand p, .appearance, .muted, .count, dt { color: var(--muted); font-size: .8125rem; }
+.brand-icon, .play { background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+.brand-icon { inline-size: 2.25rem; block-size: 2.25rem; border-radius: .7rem; flex: none; }
+.brand-icon svg, .play svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.appearance { display: grid; gap: .15rem; }
+select { background: var(--card); color: var(--text); border: 1px solid var(--outline); border-radius: .65rem; padding-inline: .4rem; min-block-size: 44px; }
+.card, .days button, .count { background: var(--card); border-radius: .85rem; }
+.profile { margin-block: 1rem; padding: .85rem 1rem; }
+.profile h2 { font-size: 1.35rem; margin-block: .1rem; }
+.goal, .exercise-number { color: var(--accent); font-weight: 700; }
+.goal { font-size: .9rem; }
+.week h2 { font-size: .95rem; margin-block-end: .5rem; }
+.days { display: grid; grid-template-columns: repeat(auto-fit, minmax(41px, 1fr)); gap: 2px; }
+.days button { border: 1px solid var(--outline); min-block-size: 44px; padding: .15rem; font-size: .8125rem; }
+.days button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; }
+.workout-heading { margin-block: 1.05rem .55rem; }
+.workout-line h2 { font-size: 1.25rem; }
+.count { padding: .25rem .6rem; }
+.exercises { display: grid; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.exercise, .rest { padding: .65rem .8rem; min-inline-size: 0; }
+.exercise h3 { font-size: .95rem; display: flex; align-items: baseline; gap: .55rem; }
+.exercise-bottom { display: flex; align-items: center; gap: .5rem; margin-block-start: .2rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; flex: 1; }
+dt, dd { overflow-wrap: anywhere; }
+dd { font-weight: 650; font-size: .9rem; }
+.play, .icon-button { border: 0; border-radius: 50%; inline-size: 44px; block-size: 44px; flex: none; }
+dialog { inline-size: min(30rem, calc(100% - 1.5rem)); max-block-size: calc(100% - 1.5rem); padding: 0; border: 1px solid var(--outline); border-radius: 1rem; background: var(--card); color: var(--text); }
+dialog::backdrop { background: var(--scrim); }
+.dialog-content { padding: .8rem; }
+.dialog-heading h2 { font-size: 1.125rem; }
+.icon-button { background: var(--bg); font-size: 1.5rem; }
+.demo-media { display: grid; place-items: center; aspect-ratio: 16 / 9; margin-block: .65rem; border-radius: .75rem; background: var(--bg); }
+.demo-media svg { width: 3rem; color: var(--accent); }
+.demo-media img, .demo-media video { display: block; max-inline-size: 100%; max-block-size: 100%; }
+.retry { background: var(--accent); color: var(--on-accent); border: 0; border-radius: .65rem; min-block-size: 44px; margin-block-start: .5rem; padding-inline: .75rem; }

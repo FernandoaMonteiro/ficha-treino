@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: ficha-interativa
+    runtime: docker
+    plan: free
+    region: virginia
+    autoDeployTrigger: off
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: TRAINING_BIND
+        value: 0.0.0.0
+      - key: TRAINING_PROXY
+        value: render
+      - key: TRAINING_SUPABASE_URL
+        value: https://txqmjfkxymqhlrmuelkn.supabase.co
+      - key: TRAINING_PUBLIC_KEY
+        sync: false
+      - key: TRAINING_SERVICE_KEY
+        sync: false
+      - key: TRAINING_SESSION_KEY
+        sync: false

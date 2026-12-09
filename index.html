@@ -1,1 +1,64 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ficha de treino — teste</title><style>*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#172536;font:16px system-ui}main{max-width:540px;margin:auto;padding:18px}header,article{background:white;border-radius:16px;padding:20px;margin-bottom:14px}header{background:#172536;color:white}h1{font-size:25px;margin:8px 0}h2{font-size:19px;margin:8px 0 18px}small{color:#637489}header small{color:#c0cfdf}.stats{display:flex;justify-content:space-between;margin-bottom:18px}.stats b{display:block;font-size:24px}button{font:inherit;cursor:pointer;border:0;border-radius:10px;background:#1766b1;color:white;padding:13px;width:100%;font-weight:600}dialog{border:0;border-radius:18px;width:min(92vw,460px);padding:20px;color:#172536}dialog::backdrop{background:#0009}.close{width:42px;float:right;background:#e7edf3;color:#172536;padding:8px}svg{width:100%;background:#f0f4f8;border-radius:12px}footer{text-align:center;color:#637489;font-size:13px} </style><main><header><small>PROTÓTIPO 01 · SOMENTE LEITURA</small><h1>Ficha de musculação</h1>Treino demonstrativo</header><section id="list"></section><footer>Ficha de teste • Valores ilustrativos</footer></main><dialog id="modal"><button class="close" aria-label="Fechar" onclick="modal.close()">✕</button><h2 id="name"></h2><svg id="art" viewBox="0 0 320 240" role="img" aria-label="Demonstração esquemática animada"></svg><p id="tip"></p><small>Ilustração esquemática para testar a animação, não substitui orientação profissional.</small><p><button onclick="modal.close()">Fechar demonstração</button></p></dialog><script>const exercises=[['Rosca direta com halteres',3,12,'Mantenha os cotovelos próximos ao tronco e movimente os antebraços.'],['Elevação lateral',3,10,'Eleve os braços lateralmente de forma controlada, sem encolher os ombros.'],['Agachamento livre',3,12,'Flexione quadris e joelhos de forma controlada, mantendo os pés apoiados.']];const modal=document.getElementById('modal');document.getElementById('list').innerHTML=exercises.map((e,i)=>`<article><small>EXERCÍCIO 0${i+1}</small><h2>${e[0]}</h2><div class="stats"><div><small>Séries</small><b>${e[1]}</b></div><div><small>Repetições</small><b>${e[2]}</b></div><div><small>Descanso</small><b>60s</b></div></div><button onclick="show(${i})">▶ Ver execução</button></article>`).join('');let selected=0;function show(i){selected=i;document.getElementById('name').textContent=exercises[i][0];document.getElementById('tip').textContent=exercises[i][3];modal.showModal()}modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});function draw(t){if(modal.open){let p=(1-Math.cos(t/650))/2;let s='';const line=(a,b,w=13,c='#526b83')=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;const circle=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#b4c4d3"/>`;let hip=[160,140],shoulder=[160,78];if(selected===2){hip=[160-35*p,140+32*p];shoulder=[160+8*p,78+32*p]}s+=line([35,222],[285,222],2,'#aebdca')+circle(shoulder[0],shoulder[1]-25,17)+line(shoulder,hip,25);for(let d of [-1,1]){let knee=[160+d*19+(selected===2?18*p:0),180+ (selected===2?7*p:0)],foot=[160+d*24,216];s+=line(hip,knee)+line(knee,foot)+line(foot,[foot[0]+d*12,216],9);let a=[shoulder[0]+d*19,shoulder[1]+5],b,c;if(selected===0){b=[a[0]+d*8,a[1]+40];c=[b[0]+d*30*Math.sin(p*2.5),b[1]+35*Math.cos(p*2.5)]}else if(selected===1){let ang=p*1.48;b=[a[0]+d*40*Math.sin(ang),a[1]+40*Math.cos(ang)];c=[b[0]+d*34*Math.sin(ang),b[1]+34*Math.cos(ang)]}else{b=[a[0]+d*13,a[1]+25];c=[b[0]+d*9,b[1]-18]}s+=line(a,b)+line(b,c,11);if(selected!==2)s+=line([c[0]-10,c[1]],[c[0]+10,c[1]],7,'#172536')+line([c[0]-10,c[1]-8],[c[0]-10,c[1]+8],7,'#172536')+line([c[0]+10,c[1]-8],[c[0]+10,c[1]+8],7,'#172536')}document.getElementById('art').innerHTML=s}requestAnimationFrame(draw)}requestAnimationFrame(draw);</script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
+  <title>TRAINING | Minha ficha</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main class="sheet">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6v12m12-12v12M3 9v6m18-6v6M6 12h12"/></svg></span>
+        <div><h1>TRAINING</h1><p>Personal Trainer</p></div>
+      </div>
+      <label class="appearance">Aparência
+        <select id="appearance">
+          <option value="auto">Automático</option>
+          <option value="light">Claro</option>
+          <option value="dark">Escuro</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="profile card" aria-labelledby="student">
+      <p class="muted">Treinador <span id="trainer"></span></p>
+      <h2 id="student"></h2>
+      <p class="goal" id="goal"></p>
+    </section>
+
+    <section class="week" aria-labelledby="week-label">
+      <h2 id="week-label">Semana de treino</h2>
+      <div id="days" class="days" role="group" aria-labelledby="week-label"></div>
+    </section>
+
+    <section aria-labelledby="workout-title">
+      <div class="workout-heading" role="status" aria-atomic="true">
+        <p id="weekday" class="muted"></p>
+        <div class="workout-line">
+          <h2 id="workout-title"></h2>
+          <p id="exercise-count" class="count"></p>
+        </div>
+      </div>
+      <ol id="exercises" class="exercises" role="list"></ol>
+      <p id="rest" class="card rest" hidden>Dia sem exercícios programados na ficha.</p>
+    </section>
+    <noscript><p>Ative o JavaScript para consultar os treinos da semana.</p></noscript>
+  </main>
+
+  <dialog id="demo" aria-labelledby="demo-title">
+    <div class="dialog-content">
+      <div class="dialog-heading">
+        <h2 id="demo-title"></h2>
+        <button id="close-demo" class="icon-button" type="button" aria-label="Fechar demonstração" autofocus>×</button>
+      </div>
+      <div id="demo-media" class="demo-media"></div>
+      <p id="demo-status" class="muted" role="status"></p>
+      <button id="retry-demo" class="retry" type="button" hidden>Tentar novamente</button>
+    </div>
+  </dialog>
+</body>
+</html>

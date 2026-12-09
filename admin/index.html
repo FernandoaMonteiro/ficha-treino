@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src 'self' https://txqmjfkxymqhlrmuelkn.supabase.co http://127.0.0.1:54321; base-uri 'none'; form-action 'none'">
+  <title>Área administrativa | TRAINING</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./supabase-2.120.0.js"></script>
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Área administrativa</h1><p>TRAINING</p></header>
+  <section data-panel="checking"><h2 tabindex="-1">Verificando sessão</h2></section>
+  <section data-panel="login" hidden>
+    <h2 tabindex="-1">Entrar</h2>
+    <form id="login-form" method="post">
+      <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha <input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Entrar</button>
+    </form>
+    <a href="./recovery.html">Esqueci minha senha</a>
+  </section>
+  <section data-panel="factor" hidden>
+    <h2 tabindex="-1">Código do autenticador</h2>
+    <form id="factor-form" method="post">
+      <label hidden>Autenticador <select name="factor"></select></label>
+      <label>Código de seis dígitos
+        <input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      </label>
+      <button type="submit">Verificar código</button>
+    </form>
+    <button id="cancel-factor" type="button">Cancelar e sair</button>
+  </section>
+  <section data-panel="enroll" hidden>
+    <h2 tabindex="-1">Configurar autenticação em duas etapas</h2>
+    <p>Use um aplicativo autenticador para proteger sua conta.</p>
+    <form id="enroll-form" method="post"><button type="submit">Configurar autenticador</button></form>
+    <button type="button" data-cancel-enrollment>Sair</button>
+  </section>
+  <section data-panel="enroll-code" hidden>
+    <h2 tabindex="-1">Vincular aplicativo autenticador</h2>
+    <p>Escaneie o QR Code. Em seguida, informe o código de seis dígitos do aplicativo.</p>
+    <img id="totp-qr" alt="QR Code para vincular o autenticador" width="192" height="192">
+    <details id="totp-manual">
+      <summary>Inserir a chave manualmente</summary>
+      <p>Use esta chave apenas no seu autenticador. Mantenha-a em sigilo.</p>
+      <code id="totp-secret"></code>
+    </details>
+    <form id="enroll-confirm" method="post">
+      <label>Código de seis dígitos
+        <input name="code" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
+      </label>
+      <button type="submit">Confirmar autenticador</button>
+    </form>
+    <button type="button" data-cancel-enrollment>Sair</button>
+  </section>
+  <section data-panel="authorized" hidden>
+    <h2 tabindex="-1">Sessão administrativa</h2>
+    <p id="student-management" hidden><a href="./alunos.html">Gerenciar acessos de alunos</a></p>
+    <button id="logout" type="button">Sair</button>
+  </section>
+  <section data-panel="signing-out" hidden><h2 tabindex="-1">Encerrando sessão</h2></section>
+  <section data-panel="exit-error" hidden>
+    <h2 tabindex="-1">Encerrar sessão</h2>
+    <button id="retry-logout" type="button">Tentar sair novamente</button>
+  </section>
+  <section data-panel="unavailable" hidden><h2 tabindex="-1">Área administrativa indisponível</h2></section>
+  <p id="status" role="status" aria-live="polite"></p>
+  <noscript><p>Ative o JavaScript para continuar.</p></noscript>
+</main>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Ambientes locais e credenciais
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+!.env.*.example
+.direnv/
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+credentials.*.json
+secrets.json
+secrets.*.json
+secrets/
+
+# Dependências e estado local do Supabase
+node_modules/
+/supabase/.branches/
+/supabase/.temp/
+/supabase/.cache/

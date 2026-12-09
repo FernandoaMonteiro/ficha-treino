@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Acessos de alunos | TRAINING</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./supabase-2.120.0.js"></script>
+  <script type="module" src="./alunos.js"></script>
+</head>
+<body>
+<main>
+  <header><h1>Acessos de alunos</h1><p><a href="./index.html">Voltar à área administrativa</a></p></header>
+  <div id="management" hidden>
+    <section>
+      <h2>Provisionar aluno</h2>
+      <form id="provision" method="post">
+        <label>Nome <input name="name" required maxlength="80"></label>
+        <label>E-mail verificado <input name="email" type="email" required maxlength="254"></label>
+        <label>Válido até <input name="expiresAt" type="datetime-local" required></label>
+        <button type="submit">Criar acesso</button>
+      </form>
+    </section>
+    <section>
+      <h2>Gerenciar acesso existente</h2>
+      <form id="lookup" method="post">
+        <label>Link individual ou identificador <input name="link" required></label>
+        <button type="submit">Consultar</button>
+      </form>
+      <div id="access" hidden>
+        <p id="summary"></p>
+        <form id="manage" method="post">
+          <label>Operação
+            <select name="operation">
+              <option value="renew">Renovar validade</option>
+              <option value="block">Bloquear</option>
+              <option value="unblock">Desbloquear</option>
+              <option value="revoke">Revogar navegador</option>
+              <option value="replace">Autorizar substituição do navegador</option>
+            </select>
+          </label>
+          <label id="renewal-date">Válido até <input name="expiresAt" type="datetime-local" required></label>
+          <button type="submit">Aplicar</button>
+        </form>
+      </div>
+    </section>
+    <section id="delivery" hidden>
+      <h2>Dados para entregar ao aluno</h2>
+      <p>Compartilhe por um canal privado verificado. Os valores são exibidos uma vez.</p>
+      <pre id="receipt"></pre>
+      <button id="clear-receipt" type="button">Ocultar dados</button>
+    </section>
+  </div>
+  <p id="status" role="status" aria-live="polite">Verificando acesso…</p>
+</main>
+</body>
+</html>
