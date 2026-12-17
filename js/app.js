@@ -1,29 +1,8 @@
-import { profile, week } from './workouts.js';
 import { openDemo } from './demo.js';
 
-const appearance = document.querySelector('#appearance');
-const preferenceKey = 'training.appearance';
-const modes = ['auto', 'light', 'dark'];
+import './appearance.js';
 
-try {
-  const savedMode = localStorage.getItem(preferenceKey);
-  if (modes.includes(savedMode)) appearance.value = savedMode;
-} catch {
-  // O seletor continua disponível sem armazenamento.
-}
-document.documentElement.dataset.theme = appearance.value;
-appearance.addEventListener('change', () => {
-  document.documentElement.dataset.theme = appearance.value;
-  try {
-    localStorage.setItem(preferenceKey, appearance.value);
-  } catch {
-    // A escolha continua aplicada nesta página.
-  }
-});
-
-document.querySelector('#trainer').textContent = profile.trainer;
-document.querySelector('#student').textContent = profile.student;
-document.querySelector('#goal').textContent = profile.goal;
+let week;
 
 const days = document.querySelector('#days');
 const exerciseList = document.querySelector('#exercises');
@@ -51,6 +30,13 @@ function buildExercise(exercise, index) {
   const play = card.querySelector('button');
   play.setAttribute('aria-label', `Ver demonstração de ${exercise.name}`);
   play.addEventListener('click', () => openDemo(exercise, play));
+  for (const value of [exercise.observations,exercise.executionInstructions]) {
+    if (!value) continue;
+    const note=document.createElement('p');
+    note.className='muted exercise-note';
+    note.textContent=value;
+    card.append(note);
+  }
   return card;
 }
 
@@ -67,12 +53,30 @@ function selectDay(index) {
   rest.hidden = count > 0;
 }
 
-week.forEach((workout, index) => {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.textContent = workout.short;
-  button.setAttribute('aria-label', workout.day);
-  button.addEventListener('click', () => selectDay(index));
-  days.append(button);
-});
-selectDay((new Date().getDay() + 6) % 7);
+// Os dados privados usam a URL da ficha, mesmo quando o módulo vem do cache público.
+export const ready=(async()=>{
+  const {profile,week:workouts}=await import(new URL('./js/workouts.js',location.href));
+  week=workouts;
+  document.querySelector('#trainer').textContent = profile.trainer;
+  document.querySelector('#student').textContent = profile.student;
+  document.querySelector('#goal').textContent = profile.goal;
+  week.forEach((workout, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = workout.short;
+    button.setAttribute('aria-label', workout.day);
+    button.addEventListener('click', () => selectDay(index));
+    days.append(button);
+  });
+  selectDay((new Date().getDay() + 6) % 7);
+})();
+
+if (!document.querySelector('script[data-sheet-module]')) {
+  void ready.catch(()=>{
+    document.querySelector('#student').textContent='Não foi possível carregar sua ficha.';
+    const retry=document.createElement('a');
+    retry.href=location.href;
+    retry.textContent='Tentar novamente';
+    document.querySelector('#goal').replaceChildren(retry);
+  });
+}

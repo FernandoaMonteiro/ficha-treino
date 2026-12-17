@@ -43,7 +43,20 @@ export function configuration(env = process.env) {
   if (env.TRAINING_PROXY && !renderProxy && (!koyebProxy || bind !== '0.0.0.0' || !origin.hostname.endsWith('.koyeb.app'))) {
     throw new Error('Configuração de proxy incompatível com a origem.');
   }
+  const studentAccounts = env.TRAINING_ENABLE_STUDENT_ACCOUNTS === '1';
+  if (studentAccounts && !encodedKey) throw new Error('O acesso por conta requer a chave de sessões do servidor.');
+  const studentGoogle = studentAccounts && env.TRAINING_ENABLE_STUDENT_GOOGLE === '1';
+  const googleClientId = env.TRAINING_GOOGLE_CLIENT_ID;
+  const googleClientSecret = env.TRAINING_GOOGLE_CLIENT_SECRET;
+  if (studentGoogle && (!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(googleClientId || '') || !googleClientSecret)) {
+    throw new Error('Configure o cliente OAuth Web do Google no ambiente privado do servidor.');
+  }
   return { origin: origin.origin, host: origin.host, supabaseUrl: supabase.origin,
     publicKey, serviceKey, port, bind, development, koyebProxy, renderProxy,
+    trainingEditor: development || env.TRAINING_ENABLE_EDITOR === '1',
+    studentAccounts, studentGoogle, googleClientId, googleClientSecret,
+    adminGoogle: env.TRAINING_ENABLE_ADMIN_GOOGLE === '1',
+    studentApple: studentAccounts && env.TRAINING_ENABLE_STUDENT_APPLE === '1',
+    offline: Boolean(encodedKey) && (development || env.TRAINING_ENABLE_OFFLINE === '1'),
     sessionKey: encodedKey ? Buffer.from(encodedKey, 'base64url') : null };
 }

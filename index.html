@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101318">
   <title>TRAINING | Minha ficha</title>
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/sheet.js" data-sheet-module="./js/app.js"></script>
 </head>
 <body>
   <main class="sheet">
@@ -15,15 +15,14 @@
         <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6v12m12-12v12M3 9v6m18-6v6M6 12h12"/></svg></span>
         <div><h1>TRAINING</h1><p>Personal Trainer</p></div>
       </div>
-      <label class="appearance">Aparência
-        <select id="appearance">
-          <option value="auto">Automático</option>
-          <option value="light">Claro</option>
-          <option value="dark">Escuro</option>
-        </select>
-      </label>
+      <button id="appearance" type="button" hidden></button>
     </header>
 
+    <div id="sheet-status" class="card sheet-status" role="status">
+      <p id="sheet-message">Carregando sua ficha...</p>
+      <a id="sheet-retry" href="">Tentar novamente</a>
+    </div>
+    <div id="sheet-content" aria-busy="true" hidden>
     <section class="profile card" aria-labelledby="student">
       <p class="muted">Treinador <span id="trainer"></span></p>
       <h2 id="student"></h2>
@@ -46,6 +45,7 @@
       <ol id="exercises" class="exercises" role="list"></ol>
       <p id="rest" class="card rest" hidden>Dia sem exercícios programados na ficha.</p>
     </section>
+    </div>
     <noscript><p>Ative o JavaScript para consultar os treinos da semana.</p></noscript>
   </main>
 

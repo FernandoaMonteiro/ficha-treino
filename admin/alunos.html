@@ -12,47 +12,73 @@
 <body>
 <main>
   <header><h1>Acessos de alunos</h1><p><a href="./index.html">Voltar à área administrativa</a></p></header>
-  <div id="management" hidden>
-    <section>
-      <h2>Provisionar aluno</h2>
-      <form id="provision" method="post">
+  <div id="management" class="access-cards" hidden>
+    <section id="invite-card" hidden>
+      <h2>Convidar aluno</h2>
+      <form id="invite-picker" method="post">
+        <label>Nome do aluno <select name="student" required></select></label>
+        <button type="submit">Gerar convite</button>
+      </form>
+    </section>
+    <section id="registration-card" hidden>
+      <h2>Cadastro de aluno</h2>
+      <form id="registration" method="post" novalidate>
+        <label>Nome do aluno <input name="name" required maxlength="80"></label>
+        <p id="student-name-error" role="status" hidden></p>
+        <button type="submit">Cadastrar</button>
+      </form>
+    </section>
+    <section id="legacy-card" hidden>
+      <h2>Cadastro de aluno</h2>
+      <form id="legacy" method="post">
         <label>Nome <input name="name" required maxlength="80"></label>
-        <label>E-mail verificado <input name="email" type="email" required maxlength="254"></label>
-        <label>Válido até <input name="expiresAt" type="datetime-local" required></label>
+        <label>E-mail do aluno <input name="email" type="email" required maxlength="254"></label>
+        <label>Válido até <input name="validThrough" type="date" required></label>
         <button type="submit">Criar acesso</button>
       </form>
     </section>
     <section>
       <h2>Gerenciar acesso existente</h2>
+      <p id="students-empty" hidden>Nenhum aluno cadastrado. Use Cadastro de aluno para começar.</p>
       <form id="lookup" method="post">
-        <label>Link individual ou identificador <input name="link" required></label>
+        <label>Aluno <select name="student" required></select></label>
         <button type="submit">Consultar</button>
       </form>
       <div id="access" hidden>
-        <p id="summary"></p>
-        <form id="manage" method="post">
-          <label>Operação
-            <select name="operation">
-              <option value="renew">Renovar validade</option>
-              <option value="block">Bloquear</option>
-              <option value="unblock">Desbloquear</option>
-              <option value="revoke">Revogar navegador</option>
-              <option value="replace">Autorizar substituição do navegador</option>
-            </select>
-          </label>
-          <label id="renewal-date">Válido até <input name="expiresAt" type="datetime-local" required></label>
+        <dl id="summary" class="access-summary"></dl>
+        <div class="access-actions">
+          <a id="workout-link" class="access-link" hidden>Gerar ficha</a>
+          <button id="generate-invite" type="button" hidden>Gerar convite</button>
+          <button id="cancel-invite" type="button" hidden>Cancelar convite</button>
+        </div>
+        <div id="browser-request" hidden>
+          <h3>Pedido de substituição de navegador</h3>
+          <p id="browser-expiry"></p>
+          <button id="approve-browser" type="button">Autorizar novo navegador</button>
+          <button id="refuse-browser" type="button">Recusar pedido</button>
+        </div>
+        <details id="legacy-pending" hidden>
+          <summary>Solicitação de convite antigo</summary>
+          <p>Revise este pedido para decidir sobre o acesso. Convites novos são ativados após a confirmação da conta.</p>
+          <form id="approve-legacy" method="post">
+            <label>Último dia do acompanhamento <input name="validThrough" type="date" required></label>
+            <button type="submit">Aprovar</button>
+          </form>
+          <button id="refuse-legacy" type="button">Recusar solicitação</button>
+        </details>
+        <form id="manage" method="post" hidden>
+          <label>Operação <select name="operation"></select></label>
+          <label id="renewal-date">Válido até <input name="validThrough" type="date"></label>
           <button type="submit">Aplicar</button>
         </form>
+        <details id="offline-details" hidden><summary>Sincronização da ficha</summary><dl class="access-summary"></dl></details>
+        <div id="legacy-receipt" hidden><p>Compartilhe por um canal privado.</p><pre id="receipt"></pre>
+          <button id="clear-receipt" type="button">Ocultar dados</button></div>
       </div>
-    </section>
-    <section id="delivery" hidden>
-      <h2>Dados para entregar ao aluno</h2>
-      <p>Compartilhe por um canal privado verificado. Os valores são exibidos uma vez.</p>
-      <pre id="receipt"></pre>
-      <button id="clear-receipt" type="button">Ocultar dados</button>
     </section>
   </div>
   <p id="status" role="status" aria-live="polite">Verificando acesso…</p>
+  <noscript><p>Ative o JavaScript para continuar.</p></noscript>
 </main>
 </body>
 </html>

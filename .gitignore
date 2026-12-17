@@ -14,6 +14,8 @@
 *.pfx
 credentials.json
 credentials.*.json
+google-oauth.json
+client_secret_*.json
 secrets.json
 secrets.*.json
 secrets/
@@ -23,3 +25,12 @@ node_modules/
 /supabase/.branches/
 /supabase/.temp/
 /supabase/.cache/
+
+# Demonstrações e documentos de licença armazenados apenas localmente
+/GIFs/
+/.demonstracoes-local/
+
+# Dados locais do navegador
+/AlternativeServices/
+/IsolatedSites/
+/Storage/

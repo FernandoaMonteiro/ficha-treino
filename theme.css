@@ -1,0 +1,128 @@
+/* Cores aprovadas do sistema de design. */
+.theme-toggle:not([hidden]) {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  min-block-size: 44px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--outline);
+  border-radius: .65rem;
+  color: var(--accent);
+  background: var(--card);
+  cursor: pointer;
+}
+.theme-toggle svg { inline-size: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle:hover, .theme-toggle:active { border-color: var(--accent); }
+
+.notification-tray {
+  position: fixed;
+  z-index: 20;
+  inset: max(.75rem, env(safe-area-inset-top)) .75rem auto auto;
+  inline-size: min(24rem, calc(100vw - 1.5rem));
+  display: grid;
+  gap: .4rem;
+  pointer-events: none;
+}
+.notification {
+  --notice-tone: #1e4892;
+  --notice-fill: #eaf2ff;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .55rem;
+  padding: .45rem .55rem;
+  border-radius: .65rem;
+  border: 1px solid var(--outline);
+  border-inline-start: 5px solid var(--notice-tone);
+  background: var(--notice-fill);
+  color: var(--notice-tone);
+  box-shadow: 0 2px 12px rgb(0 0 0 / .24);
+  overflow-wrap: anywhere;
+  animation: notification-enter .16s ease-out both;
+}
+.notification[data-type="success"] { --notice-tone: #195a36; --notice-fill: #e8f7ef; }
+.notification[data-type="error"] { --notice-tone: #8c222c; --notice-fill: #ffeff0; }
+.notification[data-type="warning"] { --notice-tone: #684900; --notice-fill: #fff4d3; }
+[data-theme="dark"] .notification { filter: brightness(.91); }
+.notification-icon { font-weight: 800; text-align: center; min-inline-size: 1.1rem; }
+.notification-type { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.notification button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  width: auto;
+  padding: 0;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+@keyframes notification-enter { from { opacity: 0; transform: translateY(-.35rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .notification { animation: none; } }
+
+html:has(dialog:modal) { overflow: hidden; }
+dialog:modal { overflow: auto; overscroll-behavior: contain; }
+dialog::backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--scrim);
+  animation: modal-backdrop-in 150ms ease-out both;
+}
+dialog[data-modal-covered]::backdrop { background: transparent; animation: none; }
+@keyframes modal-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  dialog::backdrop { animation: none; }
+}
+
+:root {
+  color-scheme: dark;
+  --light-bg: #f1f4ee;
+  --light-card: #ffffff;
+  --light-accent: #32590d;
+  --light-text: #172015;
+  --light-muted: #485546;
+  --light-on-accent: #ffffff;
+  --light-outline: #657363;
+  --dark-bg: #101318;
+  --dark-card: #20252c;
+  --dark-accent: #b6ee65;
+  --dark-text: #ffffff;
+  --dark-muted: #b8bec7;
+  --dark-on-accent: #101318;
+  --dark-outline: #7f8998;
+  --bg: var(--dark-bg);
+  --card: var(--dark-card);
+  --accent: var(--dark-accent);
+  --text: var(--dark-text);
+  --muted: var(--dark-muted);
+  --on-accent: var(--dark-on-accent);
+  --outline: var(--dark-outline);
+  --scrim: rgb(0 0 0 / 75%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--light-bg);
+  --card: var(--light-card);
+  --accent: var(--light-accent);
+  --text: var(--light-text);
+  --muted: var(--light-muted);
+  --on-accent: var(--light-on-accent);
+  --outline: var(--light-outline);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: var(--light-bg);
+    --card: var(--light-card);
+    --accent: var(--light-accent);
+    --text: var(--light-text);
+    --muted: var(--light-muted);
+    --on-accent: var(--light-on-accent);
+    --outline: var(--light-outline);
+  }
+}

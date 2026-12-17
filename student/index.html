@@ -7,6 +7,7 @@
   <title>Entrar na ficha | TRAINING</title>
   <link rel="stylesheet" href="/admin/styles.css">
   <script type="module" src="/student/session.js"></script>
+  <script type="module" src="/admin/theme.js"></script>
 </head>
 <body>
 <main>
@@ -21,6 +22,13 @@
       <p id="activation-help">Informe o código do treinador no primeiro acesso ou ao trocar de navegador.</p>
       <button type="submit">Entrar</button>
     </form>
+  </section>
+  <p id="account-link" hidden><a href="/conta/">Entrar com minha conta ou recuperar a senha</a></p>
+  <section id="account-state" hidden>
+    <h2 id="account-title">Seu acesso</h2>
+    <p id="account-message"></p>
+    <button id="request-browser" type="button" hidden>Solicitar autorização deste navegador</button>
+    <form id="account-exit" method="post"><button type="submit">Sair da conta</button></form>
   </section>
   <section id="session" hidden>
     <h2>Ficha disponível</h2>

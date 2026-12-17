@@ -1,6 +1,8 @@
 import { supabaseConfig } from './config.js';
 import { createAuthClient, enrollFirstTotp, getAdminAccess, markAdminActivity, readResult, watchAdminActivity } from './access.js';
 import { handleSubmit, showFactors, showPanel, showStatus } from './ui.js';
+import { applyBrandTheme } from './theme.js';
+import { connectInbox } from './inbox.js';
 
 const credentialsMessage = 'Não foi possível entrar. Confira os dados ou use a recuperação de senha.';
 const loginForm = document.querySelector('#login-form');
@@ -10,10 +12,38 @@ const confirmForm = document.querySelector('#enroll-confirm');
 const qr = document.querySelector('#totp-qr');
 const manual = document.querySelector('#totp-manual');
 const secret = document.querySelector('#totp-secret');
+const rememberedEmailKey = 'training.admin.rememberedEmail';
+const emailInput = loginForm.elements.email;
+const rememberEmail = loginForm.elements.rememberEmail;
+
+function restoreEmail() {
+  try {
+    const email = localStorage.getItem(rememberedEmailKey);
+    rememberEmail.checked = Boolean(email);
+    if (email) emailInput.value = email;
+  } catch {}
+}
+
+function saveEmailPreference() {
+  try {
+    if (rememberEmail.checked && emailInput.value && emailInput.validity.valid) {
+      localStorage.setItem(rememberedEmailKey,emailInput.value.trim());
+    } else {
+      localStorage.removeItem(rememberedEmailKey);
+    }
+  } catch {}
+}
 
 function start() {
   const client = createAuthClient(supabaseConfig);
+  const inbox = connectInbox(client);
+  const google = document.querySelector('#admin-google');
+  google.hidden = !supabaseConfig.adminGoogle;
   document.querySelector('#student-management').hidden = !supabaseConfig.studentManagement;
+  for (const link of document.querySelectorAll('.training-editor')) link.hidden = !supabaseConfig.trainingEditor;
+  restoreEmail();
+  rememberEmail.addEventListener('change',saveEmailPreference);
+  emailInput.addEventListener('change',saveEmailPreference);
   let revision = 0;
   let locked = false;
   let currentState;
@@ -39,7 +69,13 @@ function start() {
       if (result.state !== 'enrollment-required') clearEnrollment();
       if (result.state === 'authorized') {
         showPanel('authorized', { focus: afterLogin || previousState === 'factor-required' });
-        showStatus('');
+        showStatus(afterLogin || previousState==='factor-required'?'Login realizado com sucesso!':'',
+          afterLogin || previousState==='factor-required'?'success':undefined);
+        if(previousState!=='authorized') {
+          void inbox.refresh();
+          void client.from('brand_settings').select('light_palette,dark_palette').maybeSingle()
+            .then(({data})=>{if(currentState==='authorized' && data) applyBrandTheme(data);});
+        }
       } else if (result.state === 'enrollment-required') {
         showPanel(pendingFactor ? 'enroll-code' : 'enroll', { focus: afterLogin });
         if (afterLogin) showStatus('');
@@ -49,6 +85,7 @@ function start() {
         showPanel('factor', { focus: afterLogin || previousState !== 'factor-required' });
         showStatus('');
       } else {
+        applyBrandTheme(null);
         factors = [];
         showPanel('login');
         if (result.state === 'denied' || result.state === 'factor-required') {
@@ -79,7 +116,39 @@ function start() {
     }
   }
 
+  google.addEventListener('click', async () => {
+    google.disabled = true;
+    showStatus('Abrindo o Google…');
+    try {
+      readResult(await client.auth.signInWithOAuth({
+        provider: 'google', options: {redirectTo: new URL('./',location.href).href,queryParams:{prompt:'select_account'}},
+      }));
+    } catch {
+      showStatus('Não foi possível abrir o Google. Tente novamente.','error');
+      google.disabled = false;
+    }
+  });
+
+  async function exchangeGoogleReturn() {
+    if (!supabaseConfig.adminGoogle) return false;
+    const url = new URL(location.href);
+    const code = url.searchParams.get('code');
+    if (!code && !url.searchParams.has('error')) return false;
+    history.replaceState(null,'',url.pathname);
+    try {
+      if (!code) throw new Error('OAuth indisponível');
+      const {session} = readResult(await client.auth.exchangeCodeForSession(code));
+      if (!session) throw new Error('Sessão indisponível');
+      markAdminActivity();
+      return true;
+    } catch {
+      showStatus('Não foi possível entrar com Google. Tente novamente.','error');
+      return false;
+    }
+  }
+
   handleSubmit(loginForm, async values => {
+    saveEmailPreference();
     const signedIn = await withLock(async () => {
       showStatus('Verificando acesso…');
       try {
@@ -89,7 +158,7 @@ function start() {
         markAdminActivity();
         return true;
       } catch {
-        showStatus(credentialsMessage);
+        showStatus(credentialsMessage,'error');
         return false;
       } finally {
         loginForm.elements.password.value = '';
@@ -153,6 +222,7 @@ function start() {
         currentState = 'signed-out';
         factors = [];
         loginForm.reset();
+        restoreEmail();
         factorForm.reset();
         showPanel('login', { focus: true });
         showStatus('Sessão encerrada.');
@@ -166,12 +236,15 @@ function start() {
   for (const button of document.querySelectorAll('#logout, #cancel-factor, #retry-logout, [data-cancel-enrollment]')) {
     button.addEventListener('click', logout);
   }
+  const oauthReturn = exchangeGoogleReturn();
   client.auth.onAuthStateChange(event => {
+    if (event === 'SIGNED_OUT') inbox.reset();
     // As consultas seguintes precisam rodar fora do callback do SDK.
     if (['INITIAL_SESSION', 'TOKEN_REFRESHED', 'SIGNED_OUT', 'USER_UPDATED'].includes(event)) {
-      setTimeout(() => {
+      setTimeout(async () => {
+        const afterLogin = event === 'INITIAL_SESSION' && await oauthReturn;
         if (currentState !== 'signed-out' || event === 'INITIAL_SESSION' || event === 'TOKEN_REFRESHED') {
-          void checkAccess();
+          void checkAccess({afterLogin});
         }
       }, 0);
     }

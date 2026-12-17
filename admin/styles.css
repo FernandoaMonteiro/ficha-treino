@@ -1,24 +1,173 @@
+@import url("../theme.css");
+
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-:root { font-family: system-ui, sans-serif; color: #183131; background: #f2f7f5; }
+:root { font: 1rem/1.4 system-ui, sans-serif; color: var(--text); background: var(--bg); }
 body { margin: 0; padding: clamp(1rem, 5vw, 4rem); }
 main { max-width: 29rem; margin: 0 auto; }
 header { margin-block-end: 1rem; }
+main > header:has(> .theme-toggle) { position: relative; padding-inline-end: 3.4rem; }
+main > header > .theme-toggle { position: absolute; inset-inline-end: 0; inset-block-start: 0; }
 h1, h2, p { margin-block: 0 0.75rem; }
 h1 { font-size: 1.75rem; }
 h2 { font-size: 1.25rem; }
-section { padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid #8daba6; border-radius: 0.75rem; background: #fff; }
+section { padding: clamp(1rem, 4vw, 1.5rem); border: 1px solid var(--outline); border-radius: 0.75rem; background: var(--card); }
 form { display: grid; gap: 0.8rem; margin-block-end: 0.8rem; }
 label { display: grid; gap: 0.25rem; font-weight: 600; }
-input, select, button { font: inherit; min-height: 44px; padding: 0.6rem; border: 1px solid #526f6b; border-radius: 0.4rem; width: 100%; }
-button { background: #124e46; color: #fff; cursor: pointer; font-weight: 600; }
+input, select, button, textarea { font: inherit; min-height: 44px; padding: 0.6rem; border: 1px solid var(--outline); border-radius: 0.4rem; width: 100%; }
+input, select, textarea { background: var(--card); color: var(--text); accent-color: var(--accent); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+button { background: var(--accent); color: var(--on-accent); cursor: pointer; font-weight: 600; }
 button:disabled { opacity: 0.72; cursor: wait; }
-a { color: #124e46; text-underline-offset: 0.16em; }
-:focus-visible { outline: 3px solid #14645d; outline-offset: 3px; }
+a { color: var(--accent); text-underline-offset: 0.16em; }
+:focus:not(:focus-visible) { outline: 1px solid var(--accent); outline-offset: 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #status { margin-block: 0.75rem 0; }
+.remember-email { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
+.admin-destinations { display: grid; gap: .65rem; margin-block: 1rem; }
+.admin-destinations a:not([hidden]) {
+  display: grid; grid-template-columns: 1.6rem minmax(0,1fr) auto; align-items: center; gap: .8rem;
+  min-height: 3.75rem; padding: .65rem .85rem;
+  border: 1px solid var(--outline); border-radius: .65rem; font-weight: 700;
+  color: var(--text); background: var(--bg); text-decoration: none;
+}
+.admin-destinations svg { width: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.admin-destinations a span:last-child { color: var(--accent); font-size: 1.5rem; }
+.admin-destinations a:hover, .admin-destinations a:active { border-color: var(--accent); }
+.admin-destinations a:active { background: var(--card); }
+.admin-destinations a:focus-visible { outline: .15rem solid var(--accent); outline-offset: .15rem; }
+.access-cards, .access-actions { display: grid; gap: .75rem; }
+.access-actions { margin-block: 1rem; }
+.access-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin: .75rem 0; }
+.access-summary dt { font-weight: 600; }
+.access-summary dd { margin: 0; overflow-wrap: anywhere; }
+.access-link:not([hidden]) {
+  display: grid; place-items: center; min-height: 44px; border: 1px solid var(--outline);
+  border-radius: .4rem; font-weight: 600;
+}
+#browser-request, #legacy-pending, #manage { margin-block: 1rem; }
+#browser-request button + button, #invite-ready button + button { margin-block-start: .5rem; }
+.invitation-dialog, #provider-dialog, .confirmation-dialog {
+  width: min(26rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 1rem;
+  border: 1px solid var(--outline); border-radius: .75rem; overflow-wrap: anywhere;
+}
+dialog { background: var(--card); color: var(--text); overflow: auto; }
+.media-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-block: .65rem; }
+.media-actions button { flex: 1 1 12rem; margin-block: 0; }
+.media-preview img, .media-preview video { display: block; max-width: 100%; }
+.media-library input { scroll-margin-block-start: 4rem; }
+.media-results { list-style: none; padding: 0; }
+.media-results > li { border-block-start: 1px solid var(--outline); padding-block: .65rem; }
+.media-results > li p { margin-block: .2rem; }
+.media-results .media-actions button { flex: 1 1 0; min-width: 0; }
 
 #totp-qr { display: block; max-width: 100%; height: auto; margin-block: 0.75rem; }
 #totp-manual { margin-block-end: 0.75rem; overflow-wrap: anywhere; }
 
 #management section { margin-block-end: 1rem; }
 #receipt { white-space: pre-wrap; overflow-wrap: anywhere; }
+#workspace section { margin-block-end: 1rem; }
+fieldset, details { min-inline-size: 0; }
+fieldset { margin: 0 0 .7rem; border: 1px solid var(--outline); }
+summary { cursor: pointer; padding-block: .65rem; min-height: 44px; }
+textarea { resize: vertical; }
+#catalog-results { padding-inline-start: 1.2rem; }
+#catalog-results li { padding-block: .5rem; overflow-wrap: anywhere; }
+#catalog-results button + button { margin-block-start: .35rem; }
+input[type=checkbox] { width: 1.5rem; min-height: 1.5rem; }
+#help-topics details { border-block-start: 1px solid var(--outline); }
+#library-results { padding-inline-start: 1.2rem; overflow-wrap: anywhere; }
+#library-results li { padding-block: .45rem; }
+#library-results p, .exercise-library-notes { white-space: pre-wrap; overflow-wrap: anywhere; margin: .25rem 0 0; }
+
+.training-panel main, .brand-page main { max-width: 64rem; }
+.training-panel dialog {
+  width: min(42rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(.9rem, 4vw, 1.5rem);
+  border: 1px solid var(--outline);
+  border-radius: .85rem;
+}
+.training-panel dialog button:where(:not(.media-actions button)) { margin-block: .25rem; }
+.training-panel dialog img, .training-panel dialog video { max-width: 100%; max-height: 50dvh; }
+#workout-preview { display: block; width: 100%; height: min(70dvh, 46rem); border: 0; border-radius: .75rem; }
+.brand-layout { display: grid; gap: 1rem; }
+.brand-layout > * { min-width: 0; }
+.brand-layout > div { display: grid; align-content: start; gap: .65rem; }
+#brand-preview, .brand-layout select { width: 100%; min-width: 0; max-width: 100%; }
+#picker { padding-block-start: 0; overflow: auto; }
+.picker-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: 0 0 .5rem;
+  background: var(--card);
+}
+.picker-heading h2 { margin: 0; }
+.picker-heading button { flex: 0 0 44px; width: 44px; }
+#catalog-results { max-height: min(42dvh, 23rem); overflow: auto; list-style: none; padding: .25rem; margin: 0; }
+#catalog-results li { padding-block: .2rem; }
+#catalog-results li button { text-align: start; }
+@media (min-width: 54rem) {
+  .brand-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+#sheet-editor, .sheet-preview {
+  color: var(--sheet-text, var(--text));
+  background: var(--sheet-background, var(--bg));
+  padding: clamp(.65rem, 3vw, 1.25rem);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+#sheet-editor nav, .sheet-week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(46px, 1fr));
+  gap: .3rem;
+  margin-block: .65rem;
+}
+#sheet-editor nav button, .sheet-week button { padding: .25rem; }
+#sheet-editor button, .sheet-preview button {
+  background: var(--sheet-card, var(--card));
+  color: var(--sheet-text, var(--text));
+  border-color: var(--sheet-outline, var(--outline));
+}
+#sheet-editor button[aria-pressed=true], .sheet-preview button[aria-pressed=true], #sheet-editor .card-play {
+  background: var(--sheet-accent, var(--accent));
+  color: var(--sheet-onAccent, var(--on-accent));
+}
+#sheet-editor button.exercise-accent, #sheet-editor .workout-actions button, button.exercise-accent {
+  background: var(--sheet-accent, var(--accent));
+  color: var(--sheet-onAccent, var(--on-accent));
+}
+#sheet-editor .workout-actions button:active, button.exercise-accent:active { filter: brightness(.88); }
+button.exercise-accent:disabled, #sheet-editor .workout-actions button:disabled { opacity: .65; cursor: not-allowed; }
+#picker-library button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.library-edit { width: auto; margin-block-start: .4rem; }
+#library-add { margin-block-end: .7rem; }
+#library-editor { width: min(32rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); border: 1px solid var(--outline); border-radius: .85rem; }
+#library-editor img, #library-editor video { max-width: 100%; max-height: 45dvh; }
+#sheet-editor :focus-visible, .sheet-preview :focus-visible { outline-color: var(--sheet-accent, var(--accent)); }
+#sheet-editor h3, .sheet-preview h3, .sheet-preview h4 { margin-block: .35rem; }
+.sheet-preview header img { width: 2.75rem; height: 2.75rem; object-fit: contain; float: inline-start; margin-inline-end: .6rem; }
+.sheet-preview ol { margin: 0; padding: 0; list-style: none; }
+.workout-card, .sheet-card {
+  margin-block: .65rem;
+  border: 1px solid var(--sheet-outline, var(--outline));
+  border-radius: .9rem;
+  background: var(--sheet-card, var(--card));
+  padding: .7rem;
+}
+.workout-card legend { font-weight: 700; }
+.workout-item { display: grid; gap: .45rem; }
+.workout-item + .workout-item { border-block-start: 1px solid var(--sheet-outline, var(--outline)); margin-block-start: .65rem; padding-block-start: .65rem; }
+.workout-metrics, .workout-actions { display: grid; gap: .4rem; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); margin-block: .45rem; }
+.workout-metrics label { min-width: 0; }
+#sheet-editor input:not([type=checkbox]), #sheet-editor textarea {
+  background: var(--sheet-card, var(--card));
+  color: var(--sheet-text, var(--text));
+  border-color: var(--sheet-outline, var(--outline));
+}
+#sheet-editor .card-play, .sheet-preview .card-play { width: 44px; height: 44px; padding: 0; border-radius: 50%; }

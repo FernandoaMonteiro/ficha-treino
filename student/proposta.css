@@ -1,0 +1,6 @@
+.preview-item + .preview-item { border-top: 1px solid var(--outline); margin-top: 12px; padding-top: 12px; }
+.preview-group { color: var(--accent); margin: 0 0 8px; font-weight: 700; }
+.preview-controls { display: flex; gap: 8px; margin-top: 8px; }
+.preview-controls button { min-height: 44px; }
+.demo-media video, .demo-media img { max-width: 100%; max-height: 60vh; }
+.brand-icon img { max-width: 100%; max-height: 100%; object-fit: contain; }

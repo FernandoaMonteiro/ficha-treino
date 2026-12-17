@@ -1,0 +1,20 @@
+# Implantação do piloto TRAINING 1.0
+
+O serviço usa uma origem HTTPS no Render Free e um projeto Supabase Free. A branch de implantação deve apontar para o commit auditado. O deploy automático fica desligado durante o piloto. A imagem usa a porta do provedor e responde em /healthz.
+
+## Ordem da implantação
+
+1. No Render, confirme o workspace Hobby, a instância Free e a situação de cobrança antes de criar ou alterar o serviço. No Supabase, confirme o projeto correto, o plano, o uso atual de Storage e transferência, as migrations registradas e as contagens de alunos, fichas e convites.
+2. Exporte schema e dados incluindo Auth e histórico de migrations em área privada cifrada. Copie os objetos do Storage separadamente, com hash e metadados, e inventarie os ajustes recuperáveis de Auth, Storage, Cron e Edge Functions. Mantenha os valores secretos no gerenciador em que foram provisionados. Faça uma restauração em banco e bucket isolados e compare os dados, as restrições, as contagens de identidades e hashes antes de alterar produção.
+3. Revise as migrations pendentes, rode o dry-run e aplique em ordem quando o backup estiver validado. Proteja as operações administrativas com Auth, RLS e sessão válida com TOTP. Se houver dados de origem desconhecida, preserve-os e registre o inventário para avaliação.
+4. Configure no Render as credenciais pública e de servidor em campos separados e mantenha estável a chave de sessão. Use RENDER_EXTERNAL_URL fornecida pelo serviço. Habilite TRAINING_ENABLE_EDITOR, TRAINING_ENABLE_STUDENT_ACCOUNTS, TRAINING_ENABLE_OFFLINE, TRAINING_ENABLE_ADMIN_GOOGLE e TRAINING_ENABLE_STUDENT_GOOGLE após validar os pré-requisitos correspondentes. Os segredos do cliente Google de alunos são configurados somente no backend. Ative uma disciplina de revisão manual antes de abrir o piloto.
+5. No Google Auth Platform configure cliente Web de produção e audiência Externa. O retorno administrativo do Google é o callback do Auth Supabase. O Auth aceita a URL exata do painel HTTPS. O retorno Google do aluno usa /conta/google/retorno na única origem HTTPS do Render. O retorno de conta e recuperação do aluno usa /conta/retorno. Preserve o cliente local. Revise consentimento, privacidade e suporte.
+6. Provisione a conta administrativa conforme o guia do piloto e valide o vínculo com a identidade Google e o TOTP. Preserve o acesso de desenvolvimento até concluir a transferência. Teste o encerramento de sessão e as permissões sem autenticação.
+7. Transfira os GIFs autorizados para o bucket privado training-media. Use os objetos únicos e confira o hash após a gravação. Reconcilie os exercícios pelo código BR, mantendo as ligações já existentes. Para concluir a transferência, compare 1.330 entradas, 1.329 objetos e 130.473.833 bytes do acervo.
+8. Valide a instalação pelo navegador, uma ficha publicada e consentida em dispositivo real, a sincronização e a validade de até 24 horas. Aguarde a aprovação antes de incluir alunos reais.
+
+## Custos e serviços
+
+- O Render Free oferece 750 horas mensais por workspace e suspende o serviço depois de 15 minutos sem tráfego. A primeira requisição pode aguardar a retomada. Disco é efêmero e as portas SMTP 25, 465 e 587 são bloqueadas. Confirme o consumo no painel. [Render Free](https://render.com/docs/free)
+- O Supabase Free inclui 500 MB de banco, 1 GB de Storage, 5 GB de egress e 5 GB de egress em cache. Projetos Free podem pausar após uma semana de inatividade. Exporte o banco e o Storage de forma separada e valide a restauração. [Supabase Free](https://supabase.com/pricing) · [Backups](https://supabase.com/docs/guides/platform/backups)
+- A confirmação de e-mail e a recuperação dependem de SMTP transacional aprovado no Supabase Auth. O resumo depende de remetente validado e da configuração segura da Edge Function e de Supabase Cron. A preferência prevista é diária às 07h em São Paulo, com avisos 7, 3 e 1 dia antes e deduplicação. Mantenha a central administrativa ativa se o envio não puder ser comprovado gratuitamente. [SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Supabase Cron](https://supabase.com/docs/guides/cron/quickstart)

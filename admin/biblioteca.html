@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Biblioteca de exercícios | TRAINING</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./supabase-2.120.0.js"></script>
+  <script type="module" src="./biblioteca.js"></script>
+</head>
+<body class="library-page">
+<main>
+  <header><h1>Biblioteca de exercícios</h1><a href="./index.html">Voltar à área administrativa</a></header>
+  <p id="status" role="status">Verificando acesso…</p>
+  <section id="library-view" hidden>
+    <p id="library-count"></p>
+    <button id="library-add" class="exercise-accent" type="button">Adicionar exercício</button>
+    <label>Pesquisar exercício cadastrado
+      <input id="library-query" type="search" placeholder="Pesquisar exercício cadastrado...">
+    </label>
+    <ul id="library-results" aria-live="polite" hidden></ul>
+  </section>
+  <dialog id="library-editor" aria-labelledby="library-title">
+    <header class="picker-heading"><h2 id="library-title">Adicionar exercício</h2><button type="button" id="library-close" aria-label="Fechar cadastro">×</button></header>
+    <form id="library-form">
+      <label>Nome do exercício <input name="name" maxlength="150" required></label>
+      <label>Instruções opcionais <textarea name="notes" maxlength="4000"></textarea></label>
+      <div id="library-media"></div>
+      <button id="library-add-media" type="button">Adicionar demonstração</button>
+      <p id="library-editor-status" role="status"></p>
+      <button class="exercise-accent" type="submit">Salvar na biblioteca</button>
+      <button id="library-retire" type="button" hidden>Retirar da biblioteca</button>
+    </form>
+  </dialog>
+</main>
+</body>
+</html>
