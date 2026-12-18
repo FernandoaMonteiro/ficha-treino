@@ -1,6 +1,6 @@
 # Implantação do piloto TRAINING 1.0
 
-O serviço usa uma origem HTTPS no Render Free e um projeto Supabase Free. A branch de implantação deve apontar para o commit auditado. O deploy automático fica desligado durante o piloto. A imagem usa a porta do provedor e responde em /healthz.
+O serviço usa uma origem HTTPS no Render Free e um projeto Supabase Free. O endereço pretendido é https://isadoratraining.onrender.com. O painel é acessível em /admin e a conta do aluno em /conta, com redirecionamento para as rotas canônicas. Novos convites usam /convite#TOKEN, e os convites emitidos com o formato anterior continuam compatíveis. A branch de implantação aponta para o commit auditado. O deploy automático fica desligado durante o piloto. A imagem usa a porta do provedor e responde em /healthz.
 
 ## Ordem da implantação
 

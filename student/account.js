@@ -138,7 +138,10 @@ async function checkInvitation() {
 }
 
 function readInvitationLink() {
-  if (location.hash) invite=new URLSearchParams(location.hash.slice(1)).get('convite');
+  if (location.hash) {
+    const fragment=location.hash.slice(1);
+    invite=/^[\w-]{32}$/.test(fragment)?fragment:new URLSearchParams(fragment).get('convite');
+  }
   if (onboarding) void checkInvitation();
   else {
     if (location.hash) history.replaceState(null,'',location.pathname+location.search);

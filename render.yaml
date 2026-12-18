@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: ficha-interativa
+    name: isadoratraining
     runtime: docker
     plan: free
     region: virginia

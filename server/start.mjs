@@ -558,11 +558,17 @@ export function createTrainingServer(config) {
         fail(403,'Origem inválida.');
       }
       const path = new URL(request.url,config.origin).pathname;
-      if (accounts && path.startsWith('/conta/')) {
-        if (['/conta/','/conta/convite/'].includes(path) && request.method==='GET') {
+      if (request.method==='GET' && ['/', '/admin', '/conta'].includes(path)) {
+        const destination=path==='/'?(accounts?'/conta/':'/admin/'):path+'/';
+        response.writeHead(308,{Location:destination+new URL(request.url,config.origin).search}).end();
+        return;
+      }
+      const invitation=['/convite','/convite/','/conta/convite/'].includes(path);
+      if (accounts && (path.startsWith('/conta/') || invitation)) {
+        if ((path==='/conta/' || invitation) && request.method==='GET') {
           let html=await readFile(new URL('student/account.html',root),'utf8');
           const flags=[
-            ...(path==='/conta/convite/'?['data-invitation']:[]),
+            ...(invitation?['data-invitation']:[]),
             ...(config.studentGoogle?['data-google']:[]),
             ...(config.studentApple?['data-apple']:[]),
           ];

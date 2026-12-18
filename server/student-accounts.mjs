@@ -327,7 +327,7 @@ export function studentAccounts(config, context) {
         existing:'Este aluno já tem um convite válido. Cancele-o antes de gerar outro.',
       };
       if (result.status!=='created') fail(result.status==='rate'?429:409,messages[result.status]);
-      return json(response,201,{...result,link:config.origin+'/conta/convite/#convite='+token});
+      return json(response,201,{...result,link:new URL('/convite#'+token,config.origin).href});
     }
     if (path==='/api/admin/convites/cancelar') {
       if (!isId(input.student) || !isId(input.id)) fail(400,'Confira o convite.');

@@ -22,6 +22,13 @@ export const dateText = value => value?new Date(value).toLocaleString('pt-BR',sa
 export const validDate = expires => new Date(Date.parse(expires)-1).toLocaleDateString('sv-SE',saoPaulo);
 export const todayDate = () => new Date().toLocaleDateString('sv-SE',saoPaulo);
 
+export function invitationMessage(name,link) {
+  const firstName=name.trim().split(/\s+/)[0];
+  return 'Olá, '+firstName+'! 💪\n\nSua ficha de treino está pronta!\n\n'+
+    'Acesse o link abaixo, crie sua conta e comece seus treinos.\n\n'+
+    link+'\n\nBons treinos!\n\n*Isadora Gonçalves.*';
+}
+
 export function createInviteDialog(call, onGenerated=()=>{}) {
   const dialog=document.createElement('dialog');
   dialog.className='invitation-dialog';
@@ -37,8 +44,8 @@ export function createInviteDialog(call, onGenerated=()=>{}) {
     <section id="invite-ready" hidden>
       <p id="invite-validity"></p>
       <button id="invite-share" type="button">Compartilhar convite</button>
-      <button id="invite-copy" type="button">Copiar link</button>
-      <label id="invite-manual" hidden>Link do convite <input readonly autocomplete="off"></label>
+      <button id="invite-copy" type="button">Copiar convite</button>
+      <label id="invite-manual" hidden>Mensagem do convite <textarea readonly rows="10" autocomplete="off"></textarea></label>
     </section>
     <p id="invite-status" role="status" aria-live="polite"></p>
     <button id="invite-close" type="button">Fechar</button>`;
@@ -48,7 +55,7 @@ export function createInviteDialog(call, onGenerated=()=>{}) {
   const ready=find('#invite-ready');
   const share=find('#invite-share');
   const manual=find('#invite-manual');
-  const input=manual.querySelector('input');
+  const input=manual.querySelector('textarea');
   const status=find('#invite-status');
   let pupil;
   let issued;
@@ -89,25 +96,24 @@ export function createInviteDialog(call, onGenerated=()=>{}) {
   share.addEventListener('click',async()=>{
     if (!issued || typeof navigator.share!=='function') return;
     const {name,link}=issued;
-    const text='Olá, '+name+'! Seu acesso ao meu aplicativo de acompanhamento de treino está disponível. '+
-      'Clique no link abaixo, crie sua conta e tenha acesso à sua ficha de treino. Bons treinos!\n\n'+link;
+    const text=invitationMessage(name,link);
     try {
       await navigator.share({text});
     } catch (error) {
-      if (error?.name!=='AbortError') status.textContent='O compartilhamento não abriu. Use Copiar link.';
+      if (error?.name!=='AbortError') status.textContent='O compartilhamento não abriu. Use Copiar convite.';
     }
   });
   find('#invite-copy').addEventListener('click',async()=>{
     if (!issued) return;
     try {
-      await navigator.clipboard.writeText(issued.link);
-      notify('Link copiado com sucesso!','success');
+      await navigator.clipboard.writeText(invitationMessage(issued.name,issued.link));
+      notify('Convite copiado com sucesso!','success');
     } catch {
       manual.hidden=false;
-      input.value=issued.link;
+      input.value=invitationMessage(issued.name,issued.link);
       input.focus();
       input.select();
-      status.textContent='Copie o link selecionado.';
+      status.textContent='Copie a mensagem selecionada.';
     }
   });
   dialog.addEventListener('close',clear);
