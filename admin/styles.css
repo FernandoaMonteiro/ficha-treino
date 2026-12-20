@@ -25,17 +25,22 @@ a { color: var(--accent); text-underline-offset: 0.16em; }
 #status { margin-block: 0.75rem 0; }
 .remember-email { display: flex; align-items: center; gap: .65rem; min-height: 44px; }
 .admin-destinations { display: grid; gap: .65rem; margin-block: 1rem; }
-.admin-destinations a:not([hidden]) {
+.admin-destinations > a:not([hidden]), #admin-inbox > summary {
   display: grid; grid-template-columns: 1.6rem minmax(0,1fr) auto; align-items: center; gap: .8rem;
   min-height: 3.75rem; padding: .65rem .85rem;
   border: 1px solid var(--outline); border-radius: .65rem; font-weight: 700;
   color: var(--text); background: var(--bg); text-decoration: none;
 }
 .admin-destinations svg { width: 1.5rem; fill: none; stroke: var(--accent); stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-.admin-destinations a span:last-child { color: var(--accent); font-size: 1.5rem; }
-.admin-destinations a:hover, .admin-destinations a:active { border-color: var(--accent); }
-.admin-destinations a:active { background: var(--card); }
-.admin-destinations a:focus-visible { outline: .15rem solid var(--accent); outline-offset: .15rem; }
+.admin-destinations > a span:last-child, #admin-inbox .inbox-chevron { color: var(--accent); font-size: 1.5rem; }
+.admin-destinations > a:hover, .admin-destinations > a:active, #admin-inbox > summary:hover, #admin-inbox > summary:active { border-color: var(--accent); }
+.admin-destinations > a:active, #admin-inbox > summary:active { background: var(--card); }
+.admin-destinations > a:focus-visible, #admin-inbox > summary:focus-visible { outline: .15rem solid var(--accent); outline-offset: .15rem; }
+#admin-inbox > summary { grid-template-columns: 1.6rem minmax(0,1fr) auto auto; list-style: none; }
+#admin-inbox > summary::-webkit-details-marker { display: none; }
+#admin-inbox > summary output { min-width: 1.75rem; padding: .1rem .35rem; border-radius: 1rem; color: var(--on-accent); background: var(--accent); text-align: center; }
+#admin-inbox[open] .inbox-chevron { transform: rotate(90deg); }
+.inbox-content { display: grid; gap: .65rem; padding: .75rem 0 0; overflow-wrap: anywhere; }
 .access-cards, .access-actions { display: grid; gap: .75rem; }
 .access-actions { margin-block: 1rem; }
 .access-summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin: .75rem 0; }
@@ -63,6 +68,8 @@ dialog { background: var(--card); color: var(--text); overflow: auto; }
 
 #totp-qr { display: block; max-width: 100%; height: auto; margin-block: 0.75rem; }
 #totp-manual { margin-block-end: 0.75rem; overflow-wrap: anywhere; }
+#totp-secret { display: block; margin-block: .5rem; user-select: all; }
+#totp-copy-feedback:empty { display: none; }
 
 #management section { margin-block-end: 1rem; }
 #receipt { white-space: pre-wrap; overflow-wrap: anywhere; }

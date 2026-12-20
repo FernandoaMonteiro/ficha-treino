@@ -12,6 +12,8 @@ const confirmForm = document.querySelector('#enroll-confirm');
 const qr = document.querySelector('#totp-qr');
 const manual = document.querySelector('#totp-manual');
 const secret = document.querySelector('#totp-secret');
+const copySecret = document.querySelector('#copy-totp-secret');
+const copyFeedback = document.querySelector('#totp-copy-feedback');
 const rememberedEmailKey = 'training.admin.rememberedEmail';
 const emailInput = loginForm.elements.email;
 const rememberEmail = loginForm.elements.rememberEmail;
@@ -54,6 +56,7 @@ function start() {
     pendingFactor = undefined;
     qr.removeAttribute('src');
     secret.textContent = '';
+    copyFeedback.textContent = '';
     manual.open = false;
     confirmForm.reset();
   }
@@ -184,6 +187,23 @@ function start() {
         showStatus('Não foi possível gerar o QR Code. Tente novamente.');
       }
     });
+  });
+
+  copySecret.addEventListener('click', async () => {
+    const factor = pendingFactor;
+    if (!factor || !secret.textContent) return;
+    try {
+      await navigator.clipboard.writeText(secret.textContent);
+      if (pendingFactor === factor) copyFeedback.textContent = 'Chave copiada. Cole-a no autenticador.';
+    } catch {
+      if (pendingFactor !== factor) return;
+      const range = document.createRange();
+      range.selectNodeContents(secret);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      copyFeedback.textContent = 'Selecione e copie a chave manualmente.';
+    }
   });
 
   async function verify(form, factorId, code) {
